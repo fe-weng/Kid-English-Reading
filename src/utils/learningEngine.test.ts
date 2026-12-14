@@ -162,15 +162,25 @@ test('calculateThemeProgress computes accurate per-theme percentage', () => {
   assert.equal(progress.percent, 50);
 });
 
-test('reading lessons cover Level aa to C and link only valid vocabulary word IDs', () => {
+test('reading lessons cover Level aa to C and link only valid vocabulary word IDs', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
   assert.equal(READING_LESSONS.length, 8);
   const validWordIds = new Set(VOCABULARY_CARDS.map((c) => c.id));
   const levels = new Set(READING_LESSONS.map((l) => l.level));
   assert.deepEqual([...levels].sort(), ['A', 'B', 'C', 'aa']);
 
+  for (const card of VOCABULARY_CARDS) {
+    const imgPath = path.resolve(process.cwd(), `src/assets/images/cards/${card.id}.jpg`);
+    assert.equal(fs.existsSync(imgPath), true, `Missing card image for ${card.id}`);
+  }
+
   for (const lesson of READING_LESSONS) {
     assert.equal(lesson.pages.length, 4);
     assert.equal(lesson.comprehensionQuestions.length, 2);
+    assert.equal(lesson.coverImage.startsWith('/src/assets/images/'), true);
+    const coverPath = path.resolve(process.cwd(), lesson.coverImage.slice(1));
+    assert.equal(fs.existsSync(coverPath), true, `Missing cover image for ${lesson.id}`);
     for (const page of lesson.pages) {
       assert.equal(validWordIds.has(page.focusWordId), true);
     }

@@ -252,7 +252,7 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({onAwardStars}) => {
         </div>
 
         <div className="my-6 flex flex-col items-center text-center">
-          <div className="h-28 w-28 rounded-2xl border border-slate-100 bg-slate-50 p-3">
+          <div className="aspect-square w-36 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
             <WordIllustration wordId={currentCard.id} className="h-full w-full" />
           </div>
 

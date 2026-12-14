@@ -192,7 +192,7 @@ export const AdventureQuestView: React.FC<AdventureQuestViewProps> = ({
                     onClick={() => handleAnswer(opt.id)}
                     className="flex items-center gap-3.5 rounded-xl border border-slate-200 bg-white p-4 text-left transition-colors hover:border-sky-500"
                   >
-                    <div className="h-14 w-14 shrink-0 rounded-lg bg-slate-50 p-1">
+                    <div className="aspect-square w-16 shrink-0 overflow-hidden rounded-lg border border-slate-100 bg-slate-50">
                       <WordIllustration
                         wordId={opt.id}
                         className="h-full w-full"

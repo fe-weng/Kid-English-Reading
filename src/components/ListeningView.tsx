@@ -400,7 +400,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
           {mode === 'spell' ? (
             <div className="space-y-6">
               <div className="flex items-center justify-center gap-5">
-                <div className="h-24 w-24 rounded-2xl border border-slate-200 bg-white p-2.5">
+                <div className="aspect-square w-28 overflow-hidden rounded-2xl border border-slate-200 bg-white">
                   <WordIllustration
                     wordId={currentQuestion.target.id}
                     className="h-full w-full"
@@ -503,7 +503,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
                     onClick={() => handleChooseOption(option.id)}
                     className={`flex items-center gap-4 rounded-2xl border p-4 text-left transition-all ${cardStyle}`}
                   >
-                    <div className="h-16 w-16 shrink-0 rounded-xl bg-slate-50 p-1.5">
+                    <div className="aspect-square w-20 shrink-0 overflow-hidden rounded-xl border border-slate-100 bg-slate-50">
                       <WordIllustration
                         wordId={option.id}
                         className="h-full w-full"

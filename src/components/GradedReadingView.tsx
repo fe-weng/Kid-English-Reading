@@ -51,6 +51,8 @@ export const GradedReadingView: React.FC<GradedReadingViewProps> = ({
   );
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
   const [quizEval, setQuizEval] = useState<ReadingQuizEvaluation | null>(null);
+  const [failedCovers, setFailedCovers] = useState<Record<string, boolean>>({});
+  const [failedSpreadScene, setFailedSpreadScene] = useState(false);
 
   const completedSet = useMemo(
     () => new Set(completedReadingIds),
@@ -88,6 +90,7 @@ export const GradedReadingView: React.FC<GradedReadingViewProps> = ({
     setTappedWordId(null);
     setQuizAnswers({});
     setQuizEval(null);
+    setFailedSpreadScene(false);
     const firstSentence = lesson.pages[0]?.english;
     if (firstSentence) {
       speakEnglishText(firstSentence, {
@@ -291,17 +294,27 @@ export const GradedReadingView: React.FC<GradedReadingViewProps> = ({
               </div>
 
               {/* Storybook Page Spread */}
-              <div className="grid grid-cols-1 items-center gap-6 rounded-2xl border border-slate-100 bg-slate-50/70 p-6 sm:grid-cols-12">
-                <div className="flex items-center justify-center sm:col-span-5">
-                  <div className="h-40 w-40 rounded-2xl bg-white p-4 shadow-xs">
-                    <WordIllustration
-                      wordId={currentPage.focusWordId}
-                      className="h-full w-full"
-                    />
+              <div className="grid grid-cols-1 items-center gap-6 rounded-2xl border border-slate-100 bg-slate-50/70 p-5 sm:grid-cols-12 sm:p-6">
+                <div className="sm:col-span-6">
+                  <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+                    {!failedSpreadScene ? (
+                      <img
+                        src={activeLesson.coverImage}
+                        alt={`${activeLesson.title} 绘本插画`}
+                        referrerPolicy="no-referrer"
+                        onError={() => setFailedSpreadScene(true)}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <WordIllustration
+                        wordId={currentPage.focusWordId}
+                        className="h-full w-full"
+                      />
+                    )}
                   </div>
                 </div>
 
-                <div className="space-y-4 sm:col-span-7">
+                <div className="space-y-4 sm:col-span-6">
                   <p className="font-display text-2xl font-bold leading-snug text-slate-900 sm:text-3xl">
                     {renderInteractiveSentence(
                       currentPage.english,
@@ -316,15 +329,25 @@ export const GradedReadingView: React.FC<GradedReadingViewProps> = ({
                   )}
 
                   {focusWordCard && (
-                    <div className="rounded-xl bg-white px-4 py-2.5 text-xs text-slate-600">
-                      核心词汇提示（点击蓝色单词可单独发音）：
-                      <strong className="ml-1 font-semibold text-slate-900">
-                        {focusWordCard.word}
-                      </strong>{' '}
-                      <span className="font-mono text-slate-500">
-                        {focusWordCard.phonetic}
-                      </span>{' '}
-                      · {focusWordCard.chinese}
+                    <div className="flex items-center gap-3 rounded-xl border border-slate-100 bg-white p-2.5 text-xs text-slate-600">
+                      <div className="aspect-square w-16 shrink-0 overflow-hidden rounded-lg border border-slate-100">
+                        <WordIllustration
+                          wordId={focusWordCard.id}
+                          className="h-full w-full"
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-slate-500">核心词汇（点击蓝字发音）</p>
+                        <p className="mt-0.5">
+                          <strong className="font-semibold text-slate-900">
+                            {focusWordCard.word}
+                          </strong>{' '}
+                          <span className="font-mono text-slate-500">
+                            {focusWordCard.phonetic}
+                          </span>{' '}
+                          · {focusWordCard.chinese}
+                        </p>
+                      </div>
                     </div>
                   )}
 
@@ -574,24 +597,38 @@ export const GradedReadingView: React.FC<GradedReadingViewProps> = ({
                       )}
                     </div>
 
-                    <div className="mt-3 flex items-start justify-between gap-4">
-                      <div>
-                        <h2 className="font-display text-xl font-bold text-slate-900">
-                          {lesson.title}
-                        </h2>
-                        <p className="mt-0.5 text-sm font-semibold text-sky-700">
-                          {lesson.chineseTitle}
-                        </p>
-                      </div>
-                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-slate-50 p-1.5">
+                    <div className="mt-3 aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-100 bg-slate-100">
+                      {!failedCovers[lesson.id] ? (
+                        <img
+                          src={lesson.coverImage}
+                          alt={`${lesson.title} 卡通绘本封面`}
+                          referrerPolicy="no-referrer"
+                          onError={() =>
+                            setFailedCovers((prev) => ({
+                              ...prev,
+                              [lesson.id]: true,
+                            }))
+                          }
+                          className="h-full w-full object-cover transition-transform duration-200 hover:scale-[1.02]"
+                        />
+                      ) : (
                         <WordIllustration
                           wordId={lesson.targetWordIds[0]}
                           className="h-full w-full"
                         />
-                      </div>
+                      )}
                     </div>
 
-                    <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                    <div className="mt-3.5">
+                      <h2 className="font-display text-xl font-bold text-slate-900">
+                        {lesson.title}
+                      </h2>
+                      <p className="mt-0.5 text-sm font-semibold text-sky-700">
+                        {lesson.chineseTitle}
+                      </p>
+                    </div>
+
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
                       {lesson.summary}
                     </p>
 

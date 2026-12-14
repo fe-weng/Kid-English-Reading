@@ -195,7 +195,9 @@ export const WordCardsView: React.FC<WordCardsViewProps> = ({
             />
           ) : (
             <div className="flex h-56 w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-sky-50 to-amber-50 p-6 lg:h-full">
-              <WordIllustration wordId="rocket" className="h-24 w-24" />
+              <div className="aspect-square w-32 overflow-hidden rounded-xl shadow-xs">
+                <WordIllustration wordId="rocket" className="h-full w-full" />
+              </div>
               <p className="font-display text-base font-semibold text-slate-700">
                 童芽英语绘本角
               </p>
@@ -422,24 +424,32 @@ export const WordCardsView: React.FC<WordCardsViewProps> = ({
                       )}
                     </div>
 
-                    <div className="mt-4 flex items-center gap-4">
-                      <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-slate-50 p-2">
+                    <button
+                      type="button"
+                      onClick={() => handleOpenCard(card)}
+                      aria-label={`查看 ${card.word} 大图卡片`}
+                      className="mt-3 block w-full overflow-hidden rounded-xl border border-slate-100 bg-slate-50 transition-transform duration-200 hover:scale-[1.01]"
+                    >
+                      <div className="aspect-square w-full">
                         <WordIllustration
                           wordId={card.id}
                           className="h-full w-full"
                         />
                       </div>
-                      <div className="min-w-0 flex-1">
+                    </button>
+
+                    <div className="mt-4 flex items-baseline justify-between gap-3">
+                      <div className="min-w-0">
                         <h3 className="font-display text-2xl font-bold tracking-tight text-slate-900">
                           {card.word}
                         </h3>
                         <p className="mt-0.5 font-mono text-xs text-slate-500">
                           {card.phonetic}
                         </p>
-                        <p className="mt-1 text-base font-semibold text-slate-800">
-                          {card.chinese}
-                        </p>
                       </div>
+                      <p className="shrink-0 text-lg font-bold text-slate-800">
+                        {card.chinese}
+                      </p>
                     </div>
                   </div>
 
@@ -526,7 +536,7 @@ export const WordCardsView: React.FC<WordCardsViewProps> = ({
             {/* 3D Flip Card Stage */}
             <div className="perspective-1000 my-6">
               <div
-                className={`transform-style-3d relative min-h-[300px] w-full transition-transform duration-200 ${
+                className={`transform-style-3d relative min-h-[370px] w-full transition-transform duration-200 ${
                   isFlipped ? 'rotate-y-180' : ''
                 }`}
               >
@@ -538,7 +548,7 @@ export const WordCardsView: React.FC<WordCardsViewProps> = ({
                   </div>
 
                   <div className="my-2 flex flex-col items-center">
-                    <div className="h-28 w-28 rounded-2xl bg-white p-3 shadow-xs">
+                    <div className="aspect-square w-40 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
                       <WordIllustration
                         wordId={activeCard.id}
                         className="h-full w-full"
