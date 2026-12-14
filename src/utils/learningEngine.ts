@@ -1,5 +1,4 @@
 import type {
-  LeaderboardBuddy,
   ShopItem,
   ThemeId,
   WordCard,
@@ -287,48 +286,6 @@ export function purchaseShopItem(
   };
 
   return {success: true, nextState};
-}
-
-export interface RankedLearner {
-  id: string;
-  name: string;
-  avatarKey: string;
-  stars: number;
-  masteredCount: number;
-  streakDays: number;
-  isCurrentUser: boolean;
-  rank: number;
-}
-
-export function computeLeaderboard(
-  state: UserProgressState,
-  buddies: LeaderboardBuddy[]
-): RankedLearner[] {
-  const currentUserEntry = {
-    id: 'current_user',
-    name: state.learnerName || '小芽芽',
-    avatarKey: state.equippedAvatarId.replace('avatar_', ''),
-    stars: state.totalStarsEarned,
-    masteredCount: state.masteredIds.length,
-    streakDays: state.streakDays,
-    isCurrentUser: true,
-  };
-
-  const combined = [
-    ...buddies.map((b) => ({...b, isCurrentUser: false})),
-    currentUserEntry,
-  ].sort((a, b) => {
-    if (b.stars !== a.stars) return b.stars - a.stars;
-    if (b.masteredCount !== a.masteredCount) {
-      return b.masteredCount - a.masteredCount;
-    }
-    return a.isCurrentUser ? -1 : 1;
-  });
-
-  return combined.map((entry, idx) => ({
-    ...entry,
-    rank: idx + 1,
-  }));
 }
 
 export function calculateThemeProgress(

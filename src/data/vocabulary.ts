@@ -35,15 +35,7 @@ export interface ShopItem {
   category: 'avatar' | 'badge' | 'frame';
   cost: number;
   iconKey: string;
-}
-
-export interface LeaderboardBuddy {
-  id: string;
-  name: string;
-  avatarKey: string;
-  stars: number;
-  masteredCount: number;
-  streakDays: number;
+  image: string;
 }
 
 export const HERO_IMAGE = '/src/assets/images/hero_learning_desk_1797232558448.jpg';
@@ -576,6 +568,7 @@ export const SHOP_ITEMS: ShopItem[] = [
     category: 'avatar',
     cost: 0,
     iconKey: 'owl',
+    image: '/src/assets/images/shop_avatar_owl_1797239868972.jpg',
   },
   {
     id: 'avatar_astronaut',
@@ -584,6 +577,7 @@ export const SHOP_ITEMS: ShopItem[] = [
     category: 'avatar',
     cost: 40,
     iconKey: 'astronaut',
+    image: '/src/assets/images/shop_avatar_astronaut_1797239869045.jpg',
   },
   {
     id: 'avatar_lion_cub',
@@ -592,6 +586,7 @@ export const SHOP_ITEMS: ShopItem[] = [
     category: 'avatar',
     cost: 60,
     iconKey: 'lion_cub',
+    image: '/src/assets/images/cards/lion.jpg',
   },
   {
     id: 'badge_listener',
@@ -600,6 +595,7 @@ export const SHOP_ITEMS: ShopItem[] = [
     category: 'badge',
     cost: 50,
     iconKey: 'ear_star',
+    image: '/src/assets/images/shop_badge_listener_1797239869294.jpg',
   },
   {
     id: 'badge_explorer',
@@ -608,48 +604,15 @@ export const SHOP_ITEMS: ShopItem[] = [
     category: 'badge',
     cost: 80,
     iconKey: 'compass_star',
+    image: '/src/assets/images/shop_badge_explorer_1797239870371.jpg',
   },
   {
     id: 'frame_gold',
     name: '晨光金边卡片框',
-    description: '让个人主页与排行榜名片闪耀金色边框',
+    description: '让学习档案头像与个人名片闪耀金色荣誉边框',
     category: 'frame',
     cost: 100,
     iconKey: 'gold_frame',
-  },
-];
-
-export const LEADERBOARD_BUDDIES: LeaderboardBuddy[] = [
-  {
-    id: 'buddy_mia',
-    name: 'Mia 同学',
-    avatarKey: 'astronaut',
-    stars: 260,
-    masteredCount: 24,
-    streakDays: 9,
-  },
-  {
-    id: 'buddy_leo',
-    name: 'Leo 小伙伴',
-    avatarKey: 'lion_cub',
-    stars: 185,
-    masteredCount: 18,
-    streakDays: 6,
-  },
-  {
-    id: 'buddy_coco',
-    name: 'Coco 妹妹',
-    avatarKey: 'owl',
-    stars: 120,
-    masteredCount: 12,
-    streakDays: 4,
-  },
-  {
-    id: 'buddy_tim',
-    name: 'Tim 哥哥',
-    avatarKey: 'owl',
-    stars: 65,
-    masteredCount: 7,
-    streakDays: 2,
+    image: '/src/assets/images/shop_frame_gold_1797239870507.jpg',
   },
 ];

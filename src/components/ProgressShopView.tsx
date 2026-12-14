@@ -8,10 +8,8 @@ import {
   Gift,
   ShoppingBag,
   Star,
-  Trophy,
 } from 'lucide-react';
 import {
-  LEADERBOARD_BUDDIES,
   SHOP_ITEMS,
   THEMES,
   VOCABULARY_CARDS,
@@ -19,7 +17,6 @@ import {
 } from '../data/vocabulary';
 import {
   calculateThemeProgress,
-  computeLeaderboard,
   type UserProgressState,
 } from '../utils/learningEngine';
 import {PWAInstallButton} from './PWAInstallButton';
@@ -43,13 +40,28 @@ export const ProgressShopView: React.FC<ProgressShopViewProps> = ({
 }) => {
   const [nameInput, setNameInput] = useState(userState.learnerName);
   const [shopToast, setShopToast] = useState<string | null>(null);
-
-  const leaderboard = useMemo(
-    () => computeLeaderboard(userState, LEADERBOARD_BUDDIES),
-    [userState]
-  );
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   const todayChecked = userState.weeklyPracticeDays[6];
+
+  const equippedAvatar = useMemo(
+    () =>
+      SHOP_ITEMS.find((i) => i.id === userState.equippedAvatarId) ??
+      SHOP_ITEMS[0],
+    [userState.equippedAvatarId]
+  );
+
+  const hasGoldFrame = userState.equippedFrameId === 'frame_gold';
+
+  const ownedBadges = useMemo(
+    () =>
+      SHOP_ITEMS.filter(
+        (item) =>
+          item.category === 'badge' &&
+          userState.ownedShopIds.includes(item.id)
+      ),
+    [userState.ownedShopIds]
+  );
 
   const handleSaveName = (e: React.FormEvent) => {
     e.preventDefault();
@@ -68,41 +80,92 @@ export const ProgressShopView: React.FC<ProgressShopViewProps> = ({
   return (
     <div className="space-y-8">
       {/* Top Progress Summary & Offline PWA Card */}
-      <section className="grid grid-cols-1 gap-6 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:grid-cols-12">
-        <div className="space-y-4 lg:col-span-7">
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl">
-              {userState.learnerName} 的学习档案
-            </h1>
-            {userState.equippedFrameId === 'frame_gold' && (
-              <span className="text-xs font-semibold text-amber-700">
-                · 晨光金边荣誉框已佩戴
-              </span>
-            )}
-          </div>
-
-          <form
-            onSubmit={handleSaveName}
-            className="flex flex-wrap items-center gap-2"
-          >
-            <label htmlFor="learner-name-input" className="text-xs text-slate-600">
-              修改昵称：
-            </label>
-            <input
-              id="learner-name-input"
-              type="text"
-              maxLength={12}
-              value={nameInput}
-              onChange={(e) => setNameInput(e.target.value)}
-              className="rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-900 focus:border-sky-600 focus:outline-none"
-            />
-            <button
-              type="submit"
-              className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+      <section
+        className={`grid grid-cols-1 gap-6 rounded-2xl border p-6 sm:p-8 lg:grid-cols-12 ${
+          hasGoldFrame
+            ? 'border-amber-300 bg-gradient-to-br from-amber-50/40 via-white to-white'
+            : 'border-slate-200 bg-white'
+        }`}
+      >
+        <div className="space-y-5 lg:col-span-7">
+          <div className="flex flex-wrap items-center gap-4">
+            {/* Equipped Buddy Avatar Portrait */}
+            <div
+              data-testid="profile-avatar-frame"
+              className={`relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border bg-slate-50 sm:h-24 sm:w-24 ${
+                hasGoldFrame
+                  ? 'border-amber-400 ring-4 ring-amber-300/60 shadow-sm'
+                  : 'border-slate-200'
+              }`}
             >
-              保存
-            </button>
-          </form>
+              {!failedImages[equippedAvatar.id] ? (
+                <img
+                  src={equippedAvatar.image}
+                  alt={`当前学习伙伴：${equippedAvatar.name}`}
+                  referrerPolicy="no-referrer"
+                  onError={() =>
+                    setFailedImages((prev) => ({
+                      ...prev,
+                      [equippedAvatar.id]: true,
+                    }))
+                  }
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center bg-sky-50 text-sky-700">
+                  <Gift className="h-8 w-8" />
+                </div>
+              )}
+            </div>
+
+            <div className="min-w-0 flex-1 space-y-1">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                <h1 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl">
+                  {userState.learnerName} 的学习档案
+                </h1>
+              </div>
+              <p className="text-xs text-slate-500">
+                当前伙伴：
+                <strong className="font-semibold text-slate-800">
+                  {equippedAvatar.name}
+                </strong>
+                {hasGoldFrame && (
+                  <>
+                    <span className="mx-1.5 text-slate-300">·</span>
+                    <span className="font-semibold text-amber-700">
+                      晨光金边荣誉框已佩戴
+                    </span>
+                  </>
+                )}
+              </p>
+
+              <form
+                onSubmit={handleSaveName}
+                className="flex flex-wrap items-center gap-2 pt-1.5"
+              >
+                <label
+                  htmlFor="learner-name-input"
+                  className="text-xs text-slate-600"
+                >
+                  修改昵称：
+                </label>
+                <input
+                  id="learner-name-input"
+                  type="text"
+                  maxLength={12}
+                  value={nameInput}
+                  onChange={(e) => setNameInput(e.target.value)}
+                  className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-900 focus:border-sky-600 focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                >
+                  保存
+                </button>
+              </form>
+            </div>
+          </div>
 
           <div className="grid grid-cols-3 gap-4 border-t border-slate-100 pt-4 tabular-nums">
             <div>
@@ -127,15 +190,48 @@ export const ProgressShopView: React.FC<ProgressShopViewProps> = ({
               </p>
             </div>
           </div>
+
+          {/* Collected Honor Badges Showcase in Profile */}
+          <div className="border-t border-slate-100 pt-4">
+            <p className="text-xs font-semibold text-slate-600">
+              已点亮荣誉勋章（{ownedBadges.length} / 2）
+            </p>
+            {ownedBadges.length > 0 ? (
+              <div className="mt-2.5 flex flex-wrap gap-3">
+                {ownedBadges.map((badge) => (
+                  <div
+                    key={badge.id}
+                    className="flex items-center gap-2.5 rounded-xl border border-amber-200 bg-amber-50/50 px-3 py-2"
+                  >
+                    <div className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-amber-200 bg-white">
+                      <img
+                        src={badge.image}
+                        alt={badge.name}
+                        referrerPolicy="no-referrer"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                    <span className="text-xs font-semibold text-slate-900">
+                      {badge.name}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="mt-1.5 text-xs text-slate-500">
+                在下方积分激励商城兑换荣誉勋章后，勋章会陈列在这里。
+              </p>
+            )}
+          </div>
         </div>
 
         <div className="flex flex-col justify-between gap-4 rounded-xl bg-slate-50 p-5 lg:col-span-5">
           <div>
             <p className="text-sm font-bold text-slate-900">
-              离线使用与本地缓存
+              本地保存与离线可用
             </p>
             <p className="mt-1 text-xs leading-relaxed text-slate-600">
-              30 张单词卡片、矢量插画与学习进度均保存在本地设备中。安装到主屏幕后，无网络环境也能随时打开练习。
+              所有单词卡片、分级绘本插画与学习进度均安全保存在当前设备的浏览器本地，无需后台账号，断网也能随时打开练习。
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -230,176 +326,138 @@ export const ProgressShopView: React.FC<ProgressShopViewProps> = ({
         </section>
       </div>
 
-      {/* Points Shop & Leaderboard */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Points Shop */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-7">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <ShoppingBag className="h-5 w-5 text-amber-600" />
-              <h2 className="font-display text-lg font-bold text-slate-900">
-                积分激励商城
-              </h2>
-            </div>
-            <span className="text-xs font-semibold text-amber-700 tabular-nums">
-              当前可用：{userState.stars} 颗星星
-            </span>
+      {/* Points Shop (Full Width 3-Column Grid) */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <ShoppingBag className="h-5 w-5 text-amber-600" />
+            <h2 className="font-display text-lg font-bold text-slate-900">
+              积分激励商城
+            </h2>
           </div>
+          <span className="text-xs font-semibold text-amber-700 tabular-nums">
+            当前可用：{userState.stars} 颗星星
+          </span>
+        </div>
+        <p className="mt-1 text-xs text-slate-500">
+          兑换后的伙伴头像、金边荣誉框与勋章会直接装扮在上方「学习档案」中。
+        </p>
 
-          {shopToast && (
-            <div
-              role="status"
-              className="mt-3 rounded-xl border border-sky-200 bg-sky-50 px-4 py-2 text-xs font-semibold text-sky-900"
-            >
-              {shopToast}
-            </div>
-          )}
+        {shopToast && (
+          <div
+            role="status"
+            className="mt-3 rounded-xl border border-sky-200 bg-sky-50 px-4 py-2 text-xs font-semibold text-sky-900"
+          >
+            {shopToast}
+          </div>
+        )}
 
-          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {SHOP_ITEMS.map((item) => {
-              const isOwned = userState.ownedShopIds.includes(item.id);
-              const isEquipped =
-                userState.equippedAvatarId === item.id ||
-                userState.equippedFrameId === item.id;
+        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {SHOP_ITEMS.map((item) => {
+            const isOwned = userState.ownedShopIds.includes(item.id);
+            const isEquipped =
+              userState.equippedAvatarId === item.id ||
+              userState.equippedFrameId === item.id;
 
-              return (
-                <div
-                  key={item.id}
-                  className="flex flex-col justify-between rounded-xl border border-slate-200 p-4"
-                >
-                  <div>
-                    <div className="flex items-center justify-between text-xs text-slate-500">
-                      <span>
-                        {item.category === 'avatar'
-                          ? '伙伴头像'
-                          : item.category === 'badge'
-                            ? '荣誉勋章'
-                            : '个性边框'}
-                      </span>
-                      <span className="inline-flex items-center gap-1 font-semibold text-amber-700 tabular-nums">
-                        <Star className="h-3.5 w-3.5" />
-                        <span>{item.cost} 星</span>
-                      </span>
-                    </div>
-                    <div className="mt-2 flex items-center gap-2.5">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
-                        {item.category === 'badge' ? (
-                          <Award className="h-5 w-5" />
-                        ) : (
-                          <Gift className="h-5 w-5" />
-                        )}
-                      </div>
-                      <div>
-                        <h3 className="font-display text-base font-bold text-slate-900">
-                          {item.name}
-                        </h3>
-                        <p className="text-xs text-slate-500">
-                          {item.description}
-                        </p>
-                      </div>
-                    </div>
+            return (
+              <div
+                key={item.id}
+                className="flex flex-col justify-between rounded-xl border border-slate-200 p-4"
+              >
+                <div>
+                  <div className="flex items-center justify-between text-xs text-slate-500">
+                    <span>
+                      {item.category === 'avatar'
+                        ? '伙伴头像'
+                        : item.category === 'badge'
+                          ? '荣誉勋章'
+                          : '个性边框'}
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-semibold text-amber-700 tabular-nums">
+                      <Star className="h-3.5 w-3.5" />
+                      <span>{item.cost} 星</span>
+                    </span>
                   </div>
 
-                  <div className="mt-4">
-                    {isOwned ? (
-                      item.category === 'badge' ? (
-                        <div className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-emerald-50 py-2 text-xs font-semibold text-emerald-700">
-                          <CheckCircle2 className="h-4 w-4" />
-                          <span>已收集勋章</span>
-                        </div>
+                  <div className="mt-3 flex items-center gap-3.5">
+                    <div className="aspect-square w-16 shrink-0 overflow-hidden rounded-xl border border-slate-100 bg-slate-50">
+                      {!failedImages[item.id] ? (
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                          referrerPolicy="no-referrer"
+                          onError={() =>
+                            setFailedImages((prev) => ({
+                              ...prev,
+                              [item.id]: true,
+                            }))
+                          }
+                          className="h-full w-full object-cover"
+                        />
                       ) : (
-                        <button
-                          type="button"
-                          onClick={() => onEquipItem(item)}
-                          disabled={isEquipped}
-                          className={`w-full rounded-lg py-2 text-xs font-semibold transition-colors ${
-                            isEquipped
-                              ? 'bg-emerald-50 text-emerald-700 cursor-default'
-                              : 'border border-slate-300 text-slate-700 hover:bg-slate-50'
-                          }`}
-                        >
-                          {isEquipped ? '当前使用中' : '立即佩戴'}
-                        </button>
-                      )
+                        <div className="flex h-full w-full items-center justify-center bg-amber-50 text-amber-600">
+                          {item.category === 'badge' ? (
+                            <Award className="h-6 w-6" />
+                          ) : (
+                            <Gift className="h-6 w-6" />
+                          )}
+                        </div>
+                      )}
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="font-display text-base font-bold text-slate-900">
+                        {item.name}
+                      </h3>
+                      <p className="mt-0.5 text-xs leading-relaxed text-slate-500">
+                        {item.description}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-4">
+                  {isOwned ? (
+                    item.category === 'badge' ? (
+                      <div className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-emerald-50 py-2 text-xs font-semibold text-emerald-700">
+                        <CheckCircle2 className="h-4 w-4" />
+                        <span>已收集勋章</span>
+                      </div>
                     ) : (
                       <button
                         type="button"
-                        onClick={() => handleBuy(item)}
-                        disabled={userState.stars < item.cost}
+                        onClick={() => onEquipItem(item)}
+                        disabled={isEquipped}
                         className={`w-full rounded-lg py-2 text-xs font-semibold transition-colors ${
-                          userState.stars >= item.cost
-                            ? 'bg-amber-500 text-white hover:bg-amber-600'
-                            : 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                          isEquipped
+                            ? 'bg-emerald-50 text-emerald-700 cursor-default'
+                            : 'border border-slate-300 text-slate-700 hover:bg-slate-50'
                         }`}
                       >
-                        {userState.stars >= item.cost
-                          ? `用 ${item.cost} 星兑换`
-                          : `还差 ${item.cost - userState.stars} 颗星`}
+                        {isEquipped ? '当前使用中' : '立即佩戴'}
                       </button>
-                    )}
-                  </div>
+                    )
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => handleBuy(item)}
+                      disabled={userState.stars < item.cost}
+                      className={`w-full rounded-lg py-2 text-xs font-semibold transition-colors ${
+                        userState.stars >= item.cost
+                          ? 'bg-amber-500 text-white hover:bg-amber-600'
+                          : 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                      }`}
+                    >
+                      {userState.stars >= item.cost
+                        ? `用 ${item.cost} 星兑换`
+                        : `还差 ${item.cost - userState.stars} 颗星`}
+                    </button>
+                  )}
                 </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Leaderboard */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-5">
-          <div className="flex items-center gap-2">
-            <Trophy className="h-5 w-5 text-amber-600" />
-            <h2 className="font-display text-lg font-bold text-slate-900">
-              学习伙伴排行榜
-            </h2>
-          </div>
-          <p className="mt-1 text-xs text-slate-500">
-            按累计获得的总星星数实时排名（本地激励榜，离线可查看）
-          </p>
-
-          <div className="mt-4 divide-y divide-slate-100">
-            {leaderboard.map((entry) => (
-              <div
-                key={entry.id}
-                className={`flex items-center justify-between gap-3 py-3 px-2.5 rounded-lg ${
-                  entry.isCurrentUser ? 'bg-sky-50/80' : ''
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <span
-                    className={`flex h-7 w-7 items-center justify-center rounded-lg font-mono text-xs font-bold tabular-nums ${
-                      entry.rank === 1
-                        ? 'bg-amber-100 text-amber-800'
-                        : entry.rank === 2
-                          ? 'bg-slate-200 text-slate-700'
-                          : entry.rank === 3
-                            ? 'bg-orange-100 text-orange-800'
-                            : 'text-slate-500'
-                    }`}
-                  >
-                    {entry.rank}
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900">
-                      {entry.name}
-                      {entry.isCurrentUser && (
-                        <span className="ml-1.5 text-xs font-semibold text-sky-700">
-                          （我）
-                        </span>
-                      )}
-                    </p>
-                    <p className="text-xs text-slate-500 tabular-nums">
-                      掌握 {entry.masteredCount} 词 · 连签 {entry.streakDays} 天
-                    </p>
-                  </div>
-                </div>
-                <span className="font-mono text-sm font-bold text-amber-700 tabular-nums">
-                  {entry.stars} 星
-                </span>
               </div>
-            ))}
-          </div>
-        </section>
-      </div>
+            );
+          })}
+        </div>
+      </section>
     </div>
   );
 };

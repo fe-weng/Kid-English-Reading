@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  LEADERBOARD_BUDDIES,
   SHOP_ITEMS,
   VOCABULARY_CARDS,
 } from '../data/vocabulary';
@@ -9,7 +8,6 @@ import {READING_LESSONS} from '../data/readingLessons';
 import {
   calculateThemeProgress,
   checkSpellingAnswer,
-  computeLeaderboard,
   createInitialUserState,
   createScrambledLetters,
   evaluatePronunciation,
@@ -137,18 +135,15 @@ test('purchaseShopItem enforces star balance and prevents duplicate purchases', 
   assert.equal(duplicate.reason, 'already_owned');
 });
 
-test('computeLeaderboard ranks current learner accurately among buddies', () => {
-  const state = {
-    ...createInitialUserState(),
-    totalStarsEarned: 200,
-    masteredIds: ['lion', 'elephant'],
-  };
-
-  const board = computeLeaderboard(state, LEADERBOARD_BUDDIES);
-  assert.equal(board.length, LEADERBOARD_BUDDIES.length + 1);
-  assert.equal(board[0].name, 'Mia 同学');
-  assert.equal(board[1].isCurrentUser, true);
-  assert.equal(board[1].rank, 2);
+test('shop items all provide valid local image assets', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  assert.equal(SHOP_ITEMS.length, 6);
+  for (const item of SHOP_ITEMS) {
+    assert.equal(item.image.startsWith('/src/assets/images/'), true);
+    const imgPath = path.resolve(process.cwd(), item.image.slice(1));
+    assert.equal(fs.existsSync(imgPath), true, `Missing shop item image: ${item.id}`);
+  }
 });
 
 test('calculateThemeProgress computes accurate per-theme percentage', () => {
