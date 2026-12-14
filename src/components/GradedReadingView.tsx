@@ -52,7 +52,6 @@ export const GradedReadingView: React.FC<GradedReadingViewProps> = ({
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
   const [quizEval, setQuizEval] = useState<ReadingQuizEvaluation | null>(null);
   const [failedCovers, setFailedCovers] = useState<Record<string, boolean>>({});
-  const [failedSpreadScene, setFailedSpreadScene] = useState(false);
 
   const completedSet = useMemo(
     () => new Set(completedReadingIds),
@@ -90,7 +89,6 @@ export const GradedReadingView: React.FC<GradedReadingViewProps> = ({
     setTappedWordId(null);
     setQuizAnswers({});
     setQuizEval(null);
-    setFailedSpreadScene(false);
     const firstSentence = lesson.pages[0]?.english;
     if (firstSentence) {
       speakEnglishText(firstSentence, {
@@ -295,26 +293,21 @@ export const GradedReadingView: React.FC<GradedReadingViewProps> = ({
 
               {/* Storybook Page Spread */}
               <div className="grid grid-cols-1 items-center gap-6 rounded-2xl border border-slate-100 bg-slate-50/70 p-5 sm:grid-cols-12 sm:p-6">
-                <div className="sm:col-span-6">
-                  <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
-                    {!failedSpreadScene ? (
-                      <img
-                        src={activeLesson.coverImage}
-                        alt={`${activeLesson.title} 绘本插画`}
-                        referrerPolicy="no-referrer"
-                        onError={() => setFailedSpreadScene(true)}
-                        className="h-full w-full object-cover"
-                      />
-                    ) : (
-                      <WordIllustration
-                        wordId={currentPage.focusWordId}
-                        className="h-full w-full"
-                      />
-                    )}
-                  </div>
+                <div className="flex justify-center sm:col-span-5">
+                  <button
+                    type="button"
+                    onClick={() => handleTapFocusWord(currentPage.focusWordId)}
+                    aria-label={`点击朗读本页核心词 ${focusWordCard?.word ?? currentPage.focusWordId}`}
+                    className="aspect-square w-full max-w-[260px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-transform duration-200 hover:scale-[1.01]"
+                  >
+                    <WordIllustration
+                      wordId={currentPage.focusWordId}
+                      className="h-full w-full"
+                    />
+                  </button>
                 </div>
 
-                <div className="space-y-4 sm:col-span-6">
+                <div className="space-y-4 sm:col-span-7">
                   <p className="font-display text-2xl font-bold leading-snug text-slate-900 sm:text-3xl">
                     {renderInteractiveSentence(
                       currentPage.english,
@@ -329,25 +322,26 @@ export const GradedReadingView: React.FC<GradedReadingViewProps> = ({
                   )}
 
                   {focusWordCard && (
-                    <div className="flex items-center gap-3 rounded-xl border border-slate-100 bg-white p-2.5 text-xs text-slate-600">
-                      <div className="aspect-square w-16 shrink-0 overflow-hidden rounded-lg border border-slate-100">
-                        <WordIllustration
-                          wordId={focusWordCard.id}
-                          className="h-full w-full"
-                        />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-slate-500">核心词汇（点击蓝字发音）</p>
-                        <p className="mt-0.5">
-                          <strong className="font-semibold text-slate-900">
-                            {focusWordCard.word}
-                          </strong>{' '}
-                          <span className="font-mono text-slate-500">
-                            {focusWordCard.phonetic}
-                          </span>{' '}
-                          · {focusWordCard.chinese}
-                        </p>
-                      </div>
+                    <div className="rounded-xl border border-slate-100 bg-white px-4 py-3 text-xs text-slate-600">
+                      <p className="text-slate-500">
+                        本页核心词汇（点击图片或蓝色单词可发音）
+                      </p>
+                      <p className="mt-1 text-sm">
+                        <strong className="font-semibold text-slate-900">
+                          {focusWordCard.word}
+                        </strong>{' '}
+                        <span className="font-mono text-xs text-slate-500">
+                          {focusWordCard.phonetic}
+                        </span>{' '}
+                        <span className="text-slate-300">·</span>{' '}
+                        <span className="text-slate-600">
+                          音节 {focusWordCard.syllables}
+                        </span>{' '}
+                        <span className="text-slate-300">·</span>{' '}
+                        <strong className="font-semibold text-sky-700">
+                          {focusWordCard.chinese}
+                        </strong>
+                      </p>
                     </div>
                   )}
 
