@@ -1,5 +1,6 @@
 import React, {useMemo, useState} from 'react';
 import {VOCABULARY_CARDS} from '../data/vocabulary';
+import {assetUrl} from '../utils/assetPath';
 
 interface WordIllustrationProps {
   wordId: string;
@@ -51,7 +52,7 @@ export const WordIllustration: React.FC<WordIllustrationProps> = ({
   );
 
   const hasAsset = CARD_IMAGE_IDS.has(wordId);
-  const src = hasAsset ? `/src/assets/images/cards/${wordId}.jpg` : '';
+  const src = hasAsset ? assetUrl(`src/assets/images/cards/${wordId}.jpg`) : '';
   const altText = cardInfo
     ? `${cardInfo.word}（${cardInfo.chinese}）立体绘本卡片插图`
     : `${wordId} 单词卡片插图`;

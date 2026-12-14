@@ -1,3 +1,5 @@
+import {assetUrl} from '../utils/assetPath';
+
 export type ReadingLevel = 'aa' | 'A' | 'B' | 'C';
 
 export interface ReadingLevelMeta {
@@ -69,7 +71,7 @@ export const READING_LESSONS: ReadingLesson[] = [
     title: 'In the Sunny Meadow',
     chineseTitle: '阳光草地的小动物',
     summary: '用高频核心句型 "I see a..." 指读草原与花园里的小动物。',
-    coverImage: '/src/assets/images/story_sunny_meadow_1797235007277.jpg',
+    coverImage: assetUrl('src/assets/images/story_sunny_meadow_1797235007277.jpg'),
     sightWords: ['I', 'see', 'a'],
     targetWordIds: ['lion', 'giraffe', 'penguin', 'butterfly'],
     pages: [
@@ -121,7 +123,7 @@ export const READING_LESSONS: ReadingLesson[] = [
     title: 'Sweet Picnic Basket',
     chineseTitle: '甜甜的野餐篮',
     summary: '练习 "Look at the..." 句型，认识野餐桌上的水果与点心。',
-    coverImage: '/src/assets/images/story_picnic_treats_1797235007629.jpg',
+    coverImage: assetUrl('src/assets/images/story_picnic_treats_1797235007629.jpg'),
     sightWords: ['look', 'at', 'the'],
     targetWordIds: ['strawberry', 'watermelon', 'pineapple', 'pancake'],
     pages: [
@@ -173,7 +175,7 @@ export const READING_LESSONS: ReadingLesson[] = [
     title: 'My School Morning',
     chineseTitle: '出发去上学',
     summary: '用第一人称动词短句描述出门前整理背包、带伞和骑车的清晨。',
-    coverImage: '/src/assets/images/story_school_morning_1797235008393.jpg',
+    coverImage: assetUrl('src/assets/images/story_school_morning_1797235008393.jpg'),
     sightWords: ['my', 'take', 'ride', 'check'],
     targetWordIds: ['backpack', 'umbrella', 'bicycle', 'compass'],
     pages: [
@@ -225,7 +227,7 @@ export const READING_LESSONS: ReadingLesson[] = [
     title: 'Night Sky Wonders',
     chineseTitle: '奇妙的星空与彩虹',
     summary: '观察火箭升空、彗星划过以及望远镜里的夜空景象。',
-    coverImage: '/src/assets/images/story_night_sky_1797235009740.jpg',
+    coverImage: assetUrl('src/assets/images/story_night_sky_1797235009740.jpg'),
     sightWords: ['up', 'fast', 'sees', 'today'],
     targetWordIds: ['rocket', 'comet', 'telescope', 'rainbow'],
     pages: [
@@ -277,7 +279,7 @@ export const READING_LESSONS: ReadingLesson[] = [
     title: 'Ocean and Mountain Tour',
     chineseTitle: '海洋与高山奇遇',
     summary: '学习用方位词（under, inside, from）描述海洋动物与自然奇观。',
-    coverImage: '/src/assets/images/story_ocean_mountain_1797235484331.jpg',
+    coverImage: assetUrl('src/assets/images/story_ocean_mountain_1797235484331.jpg'),
     sightWords: ['under', 'inside', 'from', 'quiet'],
     targetWordIds: ['octopus', 'elephant', 'glacier', 'volcano'],
     pages: [
@@ -329,7 +331,7 @@ export const READING_LESSONS: ReadingLesson[] = [
     title: 'Music in the Park',
     chineseTitle: '公园音乐与球赛',
     summary: '在公园草地演奏乐器、打篮球，并一起赢得闪亮奖杯的故事。',
-    coverImage: '/src/assets/images/theme_music_sports_1797232559488.jpg',
+    coverImage: assetUrl('src/assets/images/theme_music_sports_1797232559488.jpg'),
     sightWords: ['plays', 'taps', 'bounce', 'wins'],
     targetWordIds: ['violin', 'xylophone', 'basketball', 'trophy'],
     pages: [
@@ -381,7 +383,7 @@ export const READING_LESSONS: ReadingLesson[] = [
     title: 'Little Science Camp',
     chineseTitle: '小小科学露营夜',
     summary: '在露营夜晚提灯笼、用显微镜观察树叶、用望远镜寻找彗星。',
-    coverImage: '/src/assets/images/story_science_camp_1797235010525.jpg',
+    coverImage: assetUrl('src/assets/images/story_science_camp_1797235010525.jpg'),
     sightWords: ['beside', 'tiny', 'toward', 'every'],
     targetWordIds: ['lantern', 'microscope', 'telescope', 'compass'],
     pages: [
@@ -437,7 +439,7 @@ export const READING_LESSONS: ReadingLesson[] = [
     title: 'Sunny Beach Bakery',
     chineseTitle: '阳光海滩与烘焙坊',
     summary: '享用牛角包与牛油果早餐后，带着冲浪板、滑板和西瓜度过快乐的一天。',
-    coverImage: '/src/assets/images/story_beach_bakery_1797235010485.jpg',
+    coverImage: assetUrl('src/assets/images/story_beach_bakery_1797235010485.jpg'),
     sightWords: ['before', 'across', 'along', 'after'],
     targetWordIds: ['croissant', 'avocado', 'surfboard', 'skateboard'],
     pages: [

@@ -20,6 +20,7 @@ import {
   evaluateReadingQuiz,
   filterReadingLessons,
 } from './readingEngine';
+import {assetUrl} from './assetPath';
 
 function createSeededRng(seed = 42) {
   let state = seed;
@@ -209,3 +210,19 @@ test('filterReadingLessons, calculateReadingProgress, and evaluateReadingQuiz wo
   assert.equal(perfectEval.passed, true);
   assert.equal(perfectEval.starsEarned, 20);
 });
+
+test('assetUrl resolves paths cleanly for root and repository subpaths', () => {
+  assert.equal(
+    assetUrl('src/assets/images/cards/lion.jpg', '/'),
+    '/src/assets/images/cards/lion.jpg'
+  );
+  assert.equal(
+    assetUrl('/src/assets/images/cards/lion.jpg', '/tongya-english/'),
+    '/tongya-english/src/assets/images/cards/lion.jpg'
+  );
+  assert.equal(
+    assetUrl('src/assets/images/cards/lion.jpg', '/tongya-english'),
+    '/tongya-english/src/assets/images/cards/lion.jpg'
+  );
+});
+

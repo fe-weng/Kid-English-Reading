@@ -1,3 +1,5 @@
+import {assetUrl} from '../utils/assetPath';
+
 export type ThemeId = 'animals' | 'food' | 'space' | 'daily' | 'music_sports';
 
 export interface ThemeInfo {
@@ -38,7 +40,9 @@ export interface ShopItem {
   image: string;
 }
 
-export const HERO_IMAGE = '/src/assets/images/hero_learning_desk_1797232558448.jpg';
+export const HERO_IMAGE = assetUrl(
+  'src/assets/images/hero_learning_desk_1797232558448.jpg'
+);
 
 export const THEMES: ThemeInfo[] = [
   {
@@ -46,7 +50,7 @@ export const THEMES: ThemeInfo[] = [
     name: '动物乐园',
     englishName: 'Wild & Cute Animals',
     description: '认识草原、海洋与花园里的小动物伙伴',
-    coverImage: '/src/assets/images/theme_animals_1797232558138.jpg',
+    coverImage: assetUrl('src/assets/images/theme_animals_1797232558138.jpg'),
     accentBg: 'bg-emerald-600',
     accentText: 'text-emerald-700',
     softBg: 'bg-emerald-50',
@@ -57,7 +61,7 @@ export const THEMES: ThemeInfo[] = [
     name: '美味食物',
     englishName: 'Fresh Fruits & Treats',
     description: '水果、早餐与健康美食的趣味英文表达',
-    coverImage: '/src/assets/images/theme_food_1797232558510.jpg',
+    coverImage: assetUrl('src/assets/images/theme_food_1797232558510.jpg'),
     accentBg: 'bg-amber-600',
     accentText: 'text-amber-700',
     softBg: 'bg-amber-50',
@@ -68,7 +72,7 @@ export const THEMES: ThemeInfo[] = [
     name: '自然太空',
     englishName: 'Space & Nature Wonders',
     description: '探索宇宙火箭、彩虹奇观与地球自然现象',
-    coverImage: '/src/assets/images/theme_space_1797232558634.jpg',
+    coverImage: assetUrl('src/assets/images/theme_space_1797232558634.jpg'),
     accentBg: 'bg-sky-600',
     accentText: 'text-sky-700',
     softBg: 'bg-sky-50',
@@ -79,7 +83,7 @@ export const THEMES: ThemeInfo[] = [
     name: '生活好物',
     englishName: 'Everyday Explorers',
     description: '上学、出门和探索世界时会用到的身边好物',
-    coverImage: '/src/assets/images/theme_daily_1797232559349.jpg',
+    coverImage: assetUrl('src/assets/images/theme_daily_1797232559349.jpg'),
     accentBg: 'bg-indigo-600',
     accentText: 'text-indigo-700',
     softBg: 'bg-indigo-50',
@@ -90,7 +94,9 @@ export const THEMES: ThemeInfo[] = [
     name: '运动音乐',
     englishName: 'Music & Active Play',
     description: '动听乐器、户外运动和闪闪发光的胜利奖杯',
-    coverImage: '/src/assets/images/theme_music_sports_1797232559488.jpg',
+    coverImage: assetUrl(
+      'src/assets/images/theme_music_sports_1797232559488.jpg'
+    ),
     accentBg: 'bg-rose-600',
     accentText: 'text-rose-700',
     softBg: 'bg-rose-50',
@@ -568,7 +574,7 @@ export const SHOP_ITEMS: ShopItem[] = [
     category: 'avatar',
     cost: 0,
     iconKey: 'owl',
-    image: '/src/assets/images/shop_avatar_owl_1797239868972.jpg',
+    image: assetUrl('src/assets/images/shop_avatar_owl_1797239868972.jpg'),
   },
   {
     id: 'avatar_astronaut',
@@ -577,7 +583,7 @@ export const SHOP_ITEMS: ShopItem[] = [
     category: 'avatar',
     cost: 40,
     iconKey: 'astronaut',
-    image: '/src/assets/images/shop_avatar_astronaut_1797239869045.jpg',
+    image: assetUrl('src/assets/images/shop_avatar_astronaut_1797239869045.jpg'),
   },
   {
     id: 'avatar_lion_cub',
@@ -586,7 +592,7 @@ export const SHOP_ITEMS: ShopItem[] = [
     category: 'avatar',
     cost: 60,
     iconKey: 'lion_cub',
-    image: '/src/assets/images/cards/lion.jpg',
+    image: assetUrl('src/assets/images/cards/lion.jpg'),
   },
   {
     id: 'badge_listener',
@@ -595,7 +601,7 @@ export const SHOP_ITEMS: ShopItem[] = [
     category: 'badge',
     cost: 50,
     iconKey: 'ear_star',
-    image: '/src/assets/images/shop_badge_listener_1797239869294.jpg',
+    image: assetUrl('src/assets/images/shop_badge_listener_1797239869294.jpg'),
   },
   {
     id: 'badge_explorer',
@@ -604,7 +610,7 @@ export const SHOP_ITEMS: ShopItem[] = [
     category: 'badge',
     cost: 80,
     iconKey: 'compass_star',
-    image: '/src/assets/images/shop_badge_explorer_1797239870371.jpg',
+    image: assetUrl('src/assets/images/shop_badge_explorer_1797239870371.jpg'),
   },
   {
     id: 'frame_gold',
@@ -613,6 +619,6 @@ export const SHOP_ITEMS: ShopItem[] = [
     category: 'frame',
     cost: 100,
     iconKey: 'gold_frame',
-    image: '/src/assets/images/shop_frame_gold_1797239870507.jpg',
+    image: assetUrl('src/assets/images/shop_frame_gold_1797239870507.jpg'),
   },
 ];
