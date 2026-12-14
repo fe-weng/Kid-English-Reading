@@ -1,0 +1,6 @@
+{
+  "name": "童芽英语 · 儿童单词卡片与趣味听力",
+  "description": "面向儿童的离线英语启蒙应用，提供30张主题单词卡片、趣味听力互动练习、语音测评、闯关游戏与积分激励。",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
